@@ -1,38 +1,20 @@
 <div class="card">
     <div class="card-header text-white bg-inverse">
-        <i class="fa fa-calendar-o mr-3" aria-hidden="true"></i><strong>Important Dates</strong>
+        <i class="fa fa-calendar-o mr" aria-hidden="true"></i><strong>Important Dates</strong>
     </div>
     <div class="card-block bg-faded">
+
+	<!-- use <del> for extended deadlines -->
         <ul class="list-group list-group-flush">
-            {% if site.data.conference.deadlines %}
-                {% for deadline in site.data.conference.deadlines %}
-                    
-                        <li class="list-group-item bg-faded text-muted">
-                            {% if deadline.pass_due %}
-                            <del>
-                            {% endif %}
-                                <p><strong>{{ deadline.text }}:</strong> 
-                                {% if deadline.timezone %}
-                                  {% if deadline.newdate %}
-                                  <del> {{ deadline.date | date: "%B %e, %Y" }} ({{ deadline.timezone }}) </del> &nbsp; <font color="red"> {{ deadline.newdate | date: "%B %e, %Y" }} ({{ deadline.timezone }}) </font>
-                                  {% else %}
-                                  {{ deadline.date | date: "%B %e, %Y" }} ({{ deadline.timezone }})
-                                  {% endif %}
-                                {% else %}
-                                  {% if deadline.newdate %}
-                                  <del> {{ deadline.date | date: "%B %e, %Y" }} </del> &nbsp; <font color="red"> {{ deadline.newdate | date: "%B %e, %Y" }} </font>
-                                  {% else %}
-                                  {{ deadline.date | date: "%B %e, %Y" }}
-                                  {% endif %}
-                                {% endif %}</p>
-                            {% if deadline.pass_due %}
-                            </del>
-                            {% endif %}
-                        </li>
-                {% endfor %}
-            {% else %}
-                <li class="list-group-item bg-faded text-muted">TBA</li>
-            {% endif %}
+	<li class="list-group-item bg-faded text-muted">Abstract deadline (<b>extended</b>): <s>May 16, 2025</s> <b>June 6, 2025</b></li>
+	<li class="list-group-item bg-faded text-muted">Submission deadline (<b>extended</b>): <s>May 23, 2025</s> <b>June 6, 2025</b></li>
+	<li class="list-group-item bg-faded text-muted">Paper notification: <s>June 20, 2025</s> <b>July 16, 2025</b></li>
+	<li class="list-group-item bg-faded text-muted">Camera-ready version: <b>August 1, 2025</b></li>
+  <li class="list-group-item bg-faded text-muted">Poster abstract submission deadline: <b>August 1, 2025</b></li>
+  <li class="list-group-item bg-faded text-muted">Poster notification: <b>August 15, 2025</b></li>
+  <li class="list-group-item bg-faded text-muted"><b>Early bird registration ends: August 31, 2025</b></li>
+	
+	<!-- <li class="list-group-item bg-faded text-muted">Camera-ready version: TBD</li> -->
         </ul>
     </div>
 </div>
